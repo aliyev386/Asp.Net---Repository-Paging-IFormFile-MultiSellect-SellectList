@@ -1,0 +1,236 @@
+﻿@using Lesson9_Online_Store_MVC
+@using Lesson9_Online_Store_MVC.Models
+@using Lesson9_Online_Store_Domain.Entities.Concretes
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model List<Product>
+
+<div class="product-wrapper">
+    <div class="header-section">
+        <h1 class="title">Ürün Yönetimi</h1>
+        <p class="subtitle">Toplam @Model.Count ürün listeleniyor</p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <div class="icon">📦</div>
+            <h3>Henüz ürün yok</h3>
+            <p>Mağazanızda hiç ürün bulunamadı. Yeni bir ürün ekleyerek başlayın.</p>
+        </div>
+    }
+    else
+    {
+        <div class="products-grid">
+            @foreach (var product in Model)
+            {
+                <div class="product-card">
+                    <div class="card-header">
+                        <span class="category-badge">@product.Category?.Name</span>
+                        <span class="product-id">#@product.Id</span>
+                    </div>
+
+                    <div class="card-body">
+                        <h3 class="product-name">@product.Name</h3>
+                        <div class="price-tag">$@product.Price.ToString("F2")</div>
+
+                        <div class="info-row">
+                            <span class="info-label">Stok Durumu:</span>
+                            <span class="info-value @(product.ProductCount < 5 ? "low-stock" : "")">
+                                @product.ProductCount Adet
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="card-actions">
+                        <a class="btn btn-edit" asp-route-id="@product.Id" asp-action="UpdateProduct">
+                            <i class="edit-icon"></i> Düzenle
+                        </a>
+                        <a class="btn btn-delete" asp-route-id="@product.Id" asp-action="DeleteProduct"
+                           onclick="return confirm('Bu ürünü silmek istediğinize emin misiniz?')">
+                            Sil
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --primary: #4f46e5;
+        --text-dark: #1e293b;
+        --text-light: #64748b;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --border: #e2e8f0;
+    }
+
+    body {
+        background-color: var(--bg);
+        color: var(--text-dark);
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .product-wrapper {
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 0 20px;
+    }
+
+    .header-section {
+        margin-bottom: 40px;
+        text-align: left;
+        border-left: 5px solid var(--primary);
+        padding-left: 20px;
+    }
+
+    .title {
+        font-size: 2rem;
+        font-weight: 800;
+        margin: 0;
+        color: var(--text-dark);
+    }
+
+    .subtitle {
+        color: var(--text-light);
+        margin-top: 5px;
+    }
+
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+    }
+
+    .product-card {
+        background: var(--card);
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+    .card-header {
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fdfdfd;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .category-badge {
+        background: #eef2ff;
+        color: var(--primary);
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .product-id {
+        font-size: 0.8rem;
+        color: var(--text-light);
+    }
+
+    .card-body {
+        padding: 20px;
+        flex-grow: 1;
+    }
+
+    .product-name {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+    }
+
+    .price-tag {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--success);
+        margin-bottom: 15px;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+    }
+
+    .info-label {
+        color: var(--text-light);
+    }
+
+    .info-value {
+        font-weight: 600;
+    }
+
+    .low-stock {
+        color: var(--danger);
+    }
+
+    .card-actions {
+        padding: 15px 20px;
+        background: #f8fafc;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        border-top: 1px solid var(--border);
+    }
+
+    .btn {
+        text-decoration: none;
+        padding: 10px;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: opacity 0.2s;
+    }
+
+    .btn-edit {
+        background: var(--primary);
+        color: white;
+    }
+
+    .btn-delete {
+        background: #fff;
+        color: var(--danger);
+        border: 1px solid var(--danger);
+    }
+
+    .btn:hover {
+        opacity: 0.85;
+        color: white;
+    }
+
+    .btn-delete:hover {
+        background: var(--danger);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px;
+        background: white;
+        border-radius: 20px;
+        border: 2px dashed var(--border);
+    }
+
+        .empty-state .icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+</style>

@@ -1,0 +1,211 @@
+﻿@using Lesson9_Online_Store_MVC
+@using Lesson9_Online_Store_MVC.Models
+@using Lesson9_Online_Store_Domain.Entities.Concretes
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model Product
+
+<div class="update-wrapper">
+    <div class="update-container">
+        <div class="update-header">
+            <div class="icon-circle">🔄</div>
+            <h2>Ürün Bilgilerini Güncelle</h2>
+            <p>ID: #@Model.Id olan ürünü düzenliyorsunuz</p>
+        </div>
+
+        <form asp-controller="Product" asp-action="UpdateProduct" method="post" class="modern-form">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label asp-for="Name">Ürün Adı</label>
+                    <input asp-for="Name" placeholder="Ad giriniz..." />
+                    <span asp-validation-for="Name" class="validation-msg"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Price">Fiyat ($)</label>
+                    <input asp-for="Price" type="number" step="0.01" />
+                    <span asp-validation-for="Price" class="validation-msg"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ProductCount">Stok Adedi</label>
+                    <input asp-for="ProductCount" type="number" />
+                    <span asp-validation-for="ProductCount" class="validation-msg"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CategoryId">Kategori</label>
+                    <select asp-for="CategoryId" asp-items="@(new SelectList(ViewBag.Categories, "Id", "Name"))">
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label asp-for="Description">Açıklama</label>
+                    <textarea asp-for="Description" rows="3" placeholder="Ürün detayları..."></textarea>
+                    <span asp-validation-for="Description" class="validation-msg"></span>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button type="submit" class="save-btn">Değişiklikleri Kaydet</button>
+                <a asp-action="Index" class="cancel-link">Vazgeç ve Geri Dön</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    :root {
+        --primary: #4f46e5;
+        --primary-dark: #4338ca;
+        --bg-subtle: #f8fafc;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --error: #ef4444;
+        --border: #e2e8f0;
+    }
+
+    .update-wrapper {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+    }
+
+    .update-container {
+        width: 100%;
+        max-width: 550px;
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        padding: 40px;
+    }
+
+    .update-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .icon-circle {
+        width: 60px;
+        height: 60px;
+        background: #eef2ff;
+        color: var(--primary);
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        margin: 0 auto 15px;
+    }
+
+    .update-header h2 {
+        font-size: 1.5rem;
+        color: var(--text-main);
+        margin: 0;
+    }
+
+    .update-header p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        margin-top: 5px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px 20px;
+    }
+
+    .full-width {
+        grid-column: span 2;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 700;
+        margin-bottom: 6px;
+        color: var(--text-main);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+        box-sizing: border-box;
+    }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+    .validation-msg {
+        color: var(--error);
+        font-size: 0.75rem;
+        margin-top: 4px;
+        display: block;
+    }
+
+    .action-buttons {
+        margin-top: 30px;
+        text-align: center;
+    }
+
+    .save-btn {
+        width: 100%;
+        padding: 14px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.1s;
+    }
+
+        .save-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .save-btn:active {
+            transform: scale(0.98);
+        }
+
+    .cancel-link {
+        display: inline-block;
+        margin-top: 15px;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+
+        .cancel-link:hover {
+            color: var(--error);
+        }
+
+    /* Mobile adjust */
+    @@media (max-width: 480px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .full-width {
+            grid-column: span 1;
+        }
+    }
+</style>

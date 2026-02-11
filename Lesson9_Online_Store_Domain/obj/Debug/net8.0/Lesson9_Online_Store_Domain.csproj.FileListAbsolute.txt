@@ -1,0 +1,12 @@
+C:\Users\Omer\Source\Repos\Lesson9_Online_Storee\Lesson9_Online_Store_Domain\bin\Debug\net8.0\Lesson9_Online_Store_Domain.deps.json
+C:\Users\Omer\Source\Repos\Lesson9_Online_Storee\Lesson9_Online_Store_Domain\bin\Debug\net8.0\Lesson9_Online_Store_Domain.dll
+C:\Users\Omer\Source\Repos\Lesson9_Online_Storee\Lesson9_Online_Store_Domain\bin\Debug\net8.0\Lesson9_Online_Store_Domain.pdb
+C:\Users\Omer\Source\Repos\Lesson9_Online_Storee\Lesson9_Online_Store_Domain\obj\Debug\net8.0\Lesson9_Online_Store_Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Omer\Source\Repos\Lesson9_Online_Storee\Lesson9_Online_Store_Domain\obj\Debug\net8.0\Lesson9_Online_Store_Domain.AssemblyInfoInputs.cache
+C:\Users\Omer\Source\Repos\Lesson9_Online_Storee\Lesson9_Online_Store_Domain\obj\Debug\net8.0\Lesson9_Online_Store_Domain.AssemblyInfo.cs
+C:\Users\Omer\Source\Repos\Lesson9_Online_Storee\Lesson9_Online_Store_Domain\obj\Debug\net8.0\Lesson9_Online_Store_Domain.csproj.CoreCompileInputs.cache
+C:\Users\Omer\Source\Repos\Lesson9_Online_Storee\Lesson9_Online_Store_Domain\obj\Debug\net8.0\Lesson9_Online_Store_Domain.sourcelink.json
+C:\Users\Omer\Source\Repos\Lesson9_Online_Storee\Lesson9_Online_Store_Domain\obj\Debug\net8.0\Lesson9_Online_Store_Domain.dll
+C:\Users\Omer\Source\Repos\Lesson9_Online_Storee\Lesson9_Online_Store_Domain\obj\Debug\net8.0\refint\Lesson9_Online_Store_Domain.dll
+C:\Users\Omer\Source\Repos\Lesson9_Online_Storee\Lesson9_Online_Store_Domain\obj\Debug\net8.0\Lesson9_Online_Store_Domain.pdb
+C:\Users\Omer\Source\Repos\Lesson9_Online_Storee\Lesson9_Online_Store_Domain\obj\Debug\net8.0\ref\Lesson9_Online_Store_Domain.dll

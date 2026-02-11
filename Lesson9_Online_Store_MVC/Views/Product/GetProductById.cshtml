@@ -1,0 +1,188 @@
+﻿@using Lesson9_Online_Store_MVC
+@using Lesson9_Online_Store_MVC.Models
+@using Lesson9_Online_Store_Domain.Entities.Concretes
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model Product
+
+<div class="search-container">
+    <div class="find-form-card">
+        <div class="search-header">
+            <h3>Ürün Sorgula</h3>
+            <p>ID numarası ile detaylı arama yapın</p>
+        </div>
+        <form asp-controller="Product" asp-action="GetProductById" method="post" class="search-form">
+            <div class="input-wrapper">
+                <input type="number" name="id" placeholder="Ürün ID Giriniz..." required />
+            </div>
+            <button type="submit" class="search-btn">Bul</button>
+        </form>
+    </div>
+
+    <div class="result-area">
+        @if (Model != null)
+        {
+            <div class="product-detail-card">
+                <div class="badge">Ürün Bulundu</div>
+                <div class="detail-row">
+                    <span class="label">ID:</span>
+                    <span class="value highlight">#@Model.Id</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Ürün Adı:</span>
+                    <span class="value">@Model.Name</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Fiyat:</span>
+                    <span class="value price">$@Model.Price.ToString("F2")</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Kategori:</span>
+                    <span class="value category">@Model.Category?.Name</span>
+                </div>
+            </div>
+        }
+        else if (Context.Request.Method == "POST")
+        {
+            <div class="not-found-card">
+                <div class="error-icon">⚠️</div>
+                <h2>Sonuç Bulunamadı</h2>
+                <p>Girdiğiniz ID ile eşleşen bir ürün mevcut değil.</p>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    :root {
+        --primary: #4f46e5;
+        --secondary: #6366f1;
+        --bg: #f8fafc;
+        --text-dark: #1e293b;
+        --text-muted: #64748b;
+        --danger: #ef4444;
+        --success: #22c55e;
+    }
+
+    body {
+        background: var(--bg);
+        font-family: 'Inter', sans-serif;
+        color: var(--text-dark);
+    }
+
+    .search-container {
+        max-width: 500px;
+        margin: 60px auto;
+        padding: 0 20px;
+    }
+
+    /* Arama Kartı Tasarımı */
+    .find-form-card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        margin-bottom: 25px;
+    }
+
+    .search-header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+        .search-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .search-header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+    .search-form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .input-wrapper input {
+        width: 100%;
+        padding: 12px 16px;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: border-color 0.2s;
+        box-sizing: border-box;
+    }
+
+        .input-wrapper input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+    .search-btn {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s, background 0.2s;
+    }
+
+        .search-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+    /* Detay Kartı Tasarımı */
+    .product-detail-card {
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        border-left: 6px solid var(--success);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        animation: slideUp 0.4s ease;
+    }
+
+    .badge {
+        display: inline-block;
+        background: #f0fdf4;
+        color: var(--success);
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .detail-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+    .label {
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+
+    .value {
+        font-weight: 700;
+    }
+
+        .value.highlight {
+            color: var(--primary);
+        }
+
+        .value.price {
+            color: var(--success);
+            font-size: 1.1rem
